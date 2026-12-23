@@ -1,0 +1,6 @@
+caseId,nomorPerkara,pengadilan,tanggalPutusan,terdakwaKode,jenisNarkotika,beratBarangBuktiGram,pasalDakwaan,pasalTerbukti,tuntutanBulan,vonisBulan,dendaRupiah,sourcePages
+D001,001/Pid.Sus-DUMMY/2026/PN Dmy,PN Contoh Utara,2026-04-01,TERDAKWA-D001,Sabu/Metamfetamina,2.50,Pasal 112 ayat (1),Pasal 112 ayat (1),48,36,100000000,DUMMY
+D002,002/Pid.Sus-DUMMY/2026/PN Dmy,PN Contoh Selatan,2026-04-02,TERDAKWA-D002,Ganja,125.00,Pasal 111 ayat (1),Pasal 111 ayat (1),60,48,120000000,DUMMY
+D003,003/Pid.Sus-DUMMY/2026/PN Dmy,PN Contoh Timur,2026-04-03,TERDAKWA-D003,Ekstasi/MDMA,8.75,Pasal 112 ayat (2),Pasal 112 ayat (2),72,60,250000000,DUMMY
+D004,004/Pid.Sus-DUMMY/2026/PN Dmy,PN Contoh Barat,2026-04-04,TERDAKWA-D004,Sabu/Metamfetamina,0.80,Pasal 127 ayat (1),Pasal 127 ayat (1),18,12,0,DUMMY
+D005,005/Pid.Sus-DUMMY/2026/PN Dmy,PN Contoh Tengah,2026-04-05,TERDAKWA-D005,Sabu dan Ekstasi,49.39,Pasal 114 ayat (2),Pasal 114 ayat (2),84,60,250000000,DUMMY

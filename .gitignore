@@ -1,0 +1,10 @@
+.DS_Store
+*.class
+out/
+tmp/
+.idea/
+.vscode/
+*.iml
+*.pdf
+.env
+.env.*
