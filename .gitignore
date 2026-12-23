@@ -8,3 +8,5 @@ tmp/
 *.pdf
 .env
 .env.*
+output/Panduan_UTS_Struktur_Data_Putusan_Narkotika.docx
+tools/build_uts_guide.py
