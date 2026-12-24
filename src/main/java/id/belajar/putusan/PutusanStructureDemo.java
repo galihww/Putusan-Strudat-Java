@@ -7,6 +7,7 @@ import id.belajar.strukturdata.DynamicArray;
 import id.belajar.strukturdata.Graph;
 import id.belajar.strukturdata.LinkedQueue;
 import id.belajar.strukturdata.SimpleHashMap;
+import id.belajar.strukturdata.SimpleHashMap;
 
 import java.util.Comparator;
 
@@ -105,7 +106,10 @@ public final class PutusanStructureDemo {
             for (int j = i + 1; j < records.size(); j++) {
                 PutusanNarkotika a = records.get(i);
                 PutusanNarkotika b = records.get(j);
-                if (sameDrugType(a, b)) graph.addEdge(a.getCaseId(), b.getCaseId());
+                if (sameDrugType(a, b)) {
+                    int weight = Math.abs(a.getVonisBulan() - b.getVonisBulan());
+                    graph.addEdge(a.getCaseId(), b.getCaseId(), weight);
+                }
             }
         }
         return graph;
@@ -130,6 +134,35 @@ public final class PutusanStructureDemo {
         System.out.println("Urutan BFS: " + graph.bfs(start, true));
         System.out.println("Urutan DFS: " + graph.dfs(start, true));
         System.out.println("Invariant: " + graph.validateInvariant());
+        demoKruskal(graph, records);
+    }
+
+    private static void demoKruskal(Graph<String> graph, DynamicArray<PutusanNarkotika> records) {
+        System.out.println("\n=== KRUSKAL: bobot dari selisih vonis (bulan) ===");
+        Graph.SpanningForest<String> result = graph.kruskal(true);
+        String name = result.componentCount() == 1 ? "Minimum Spanning Tree" : "Minimum Spanning Forest";
+        System.out.println("Hasil: " + name);
+        System.out.println("Jumlah komponen: " + result.componentCount());
+        System.out.println("Total bobot: " + result.totalWeight() + " bulan");
+
+        Graph<String> forest = result.graph();
+        DynamicArray<Graph.Edge<String>> selected = forest.edges();
+        System.out.println("Edge terpilih (" + selected.size() + "):");
+        for (int i = 0; i < selected.size(); i++) {
+            Graph.Edge<String> edge = selected.get(i);
+            System.out.printf("  %s -- %s (%d bulan)%n", edge.from(), edge.to(), edge.weight());
+        }
+
+        SimpleHashMap<String, Boolean> visited = new SimpleHashMap<>();
+        int componentNumber = 0;
+        for (int i = 0; i < records.size(); i++) {
+            String caseId = records.get(i).getCaseId();
+            if (visited.containsKey(caseId)) continue;
+            DynamicArray<String> component = forest.bfs(caseId);
+            for (int j = 0; j < component.size(); j++) visited.put(component.get(j), true);
+            String note = component.size() == 1 ? " (terisolasi)" : "";
+            System.out.println("Komponen " + ++componentNumber + ": " + component + note);
+        }
     }
 
     private static DynamicArray<String> ids(DynamicArray<PutusanNarkotika> records) {

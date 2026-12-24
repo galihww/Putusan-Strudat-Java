@@ -17,7 +17,7 @@ Semua class memakai **generic type** (`T`), sehingga dapat menyimpan `String`,
 | `BinaryTree<T>` | Maksimal dua anak, pengisian per level | `add`, `contains`, preorder, inorder, postorder, level-order | Pencarian O(n) |
 | `BinarySearchTree<T>` | Anak kiri lebih kecil, anak kanan lebih besar | `add`, `find`, `remove`, `inOrder` | O(h), terburuk O(n) |
 | `AVLTree<T>` | BST dengan keseimbangan tinggi dan rotasi | operasi BST, `rotationCount` | O(log n) untuk pencarian, tambah, hapus |
-| `Graph<T>` | Adjacency list tak berarah | `addVertex`, `addEdge`, `removeEdge`, `bfs`, `dfs` | Traversal O(V+E) rata-rata |
+| `Graph<T>` | Adjacency list tak berarah dengan bobot edge | `addVertex`, `addEdge`, `removeEdge`, `bfs`, `dfs`, `kruskal` | Traversal O(V+E), Kruskal O(V + E log E) rata-rata |
 
 ## Cara menjalankan
 
@@ -139,3 +139,18 @@ D002 berada di komponen terpisah dan dapat ditelusuri dengan titik awal D002.
 Program menampilkan isi queue atau stack pada setiap langkah traversal. Untuk
 PDF, graph dibentuk dari atribut yang berhasil diekstrak. Semua struktur tambahan
 menerima record yang sama melalui `PutusanStructureDemo`.
+
+### Minimum Spanning Tree dengan Kruskal
+
+Bobot setiap edge adalah selisih absolut vonis kedua putusan dalam bulan.
+Kruskal mengurutkan edge dari bobot terkecil ke terbesar. Union-find menentukan
+apakah kedua ujung edge sudah berada dalam komponen yang sama. Jika sama, edge
+dilewati karena akan membentuk siklus. Untuk bobot yang sama, demo memakai
+urutan penyisipan edge.
+
+Pada lima putusan dummy, Kruskal memilih D003–D005 (0 bulan),
+D001–D004 (24 bulan), dan D001–D005 (24 bulan). Edge D004–D005 (48 bulan)
+dilewati karena akan membentuk siklus. Hasilnya adalah **minimum spanning
+forest** dengan total bobot **48 bulan**, satu pohon berisi empat putusan, dan
+D002 sebagai vertex terisolasi. Program mencetak trace, edge terpilih, dan
+daftar komponen. Pada graph terhubung, hasilnya berupa satu MST.

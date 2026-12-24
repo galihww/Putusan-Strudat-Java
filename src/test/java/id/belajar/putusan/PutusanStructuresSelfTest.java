@@ -60,8 +60,30 @@ public final class PutusanStructuresSelfTest {
         check(graph.dfs("D005").toString().equals("[D005, D001, D004, D003]"), "DFS putusan");
         check(graph.bfs("D002").size() == 1, "vertex terisolasi");
         check(!graph.addEdge("D001", "D005"), "edge duplikat");
+        checkKruskal(graph);
         check(graph.validateInvariant() && graph.removeEdge("D001", "D005") && graph.validateInvariant(), "edge simetris");
+        check(graph.edges().size() == 3 && graph.kruskal().totalWeight() == 72, "hapus edge berbobot");
         System.out.println("SEMUA SELF-TEST STRUKTUR TAMBAHAN LULUS");
+    }
+
+    private static void checkKruskal(Graph<String> graph) {
+        Graph.SpanningForest<String> forest = graph.kruskal();
+        check(forest.totalWeight() == 48 && forest.componentCount() == 2, "bobot dan komponen forest dummy");
+        check(forest.graph().size() == 5 && forest.graph().edges().size() == 3, "forest mencakup 5 vertex dan 3 edge");
+        check(forest.graph().edges().get(0).weight() == 0, "edge dengan selisih vonis nol");
+        check(forest.graph().bfs("D002").size() == 1, "forest mempertahankan vertex terisolasi");
+        check(forest.graph().bfs("D005").size() == 4, "komponen terhubung tetap utuh");
+        check(graph.edges().size() == 4 && forest.graph().validateInvariant(), "Kruskal tidak mengubah graph sumber");
+
+        Graph<Integer> connected = new Graph<>();
+        for (int id = 1; id <= 3; id++) connected.addVertex(id);
+        connected.addEdge(1, 2, 7);
+        connected.addEdge(2, 3, 4);
+        connected.addEdge(1, 3, 2);
+        Graph.SpanningForest<Integer> tree = connected.kruskal();
+        check(tree.componentCount() == 1 && tree.totalWeight() == 6
+                && tree.graph().edges().size() == 2, "MST graph terhubung");
+        check(new Graph<String>().kruskal().componentCount() == 0, "forest kosong");
     }
 
     private static void check(boolean result, String message) {
